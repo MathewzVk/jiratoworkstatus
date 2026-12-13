@@ -1,0 +1,9 @@
+# Shell scripts must keep LF line endings — they execute inside Linux
+# containers where CRLF breaks the shebang.
+*.sh   text eol=lf
+*.sql  text eol=lf
+*.js   text eol=lf
+*.json text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.md   text eol=lf

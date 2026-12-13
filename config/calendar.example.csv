@@ -1,0 +1,13 @@
+# Working calendar import file (open item #11).
+# Copy to config/calendar.csv, edit, then run:  node scripts/import-calendar.js
+# Columns: calendar_date,day_type,expected_minutes,note
+#   day_type: HOLIDAY | LEAVE | HALF_DAY | WORKING
+#   expected_minutes: only meaningful for HALF_DAY (e.g. 240); empty otherwise
+# Rows are upserted on re-import, so correcting a row and re-running is safe.
+#
+calendar_date,day_type,expected_minutes,note
+2026-12-25,HOLIDAY,,Christmas Day
+2026-12-26,HOLIDAY,,Boxing Day
+2027-01-01,HOLIDAY,,New Year's Day
+2027-01-15,LEAVE,,Example leave day - replace with real dates
+2027-02-10,HALF_DAY,240,Example half day - replace with real dates

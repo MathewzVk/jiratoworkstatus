@@ -1,0 +1,30 @@
+# Secrets and environment — never commit
+.env
+.env.*
+!.env.example
+
+# Browser profile (holds live Workstatus session cookies — Section 15)
+playwright-worker/workstatus-chrome-profile/
+**/workstatus-chrome-profile/
+
+# Screenshots and logs (may show sensitive on-screen data — Section 15)
+playwright-worker/screenshots/*
+!playwright-worker/screenshots/.gitkeep
+playwright-worker/logs/*
+!playwright-worker/logs/.gitkeep
+*.log
+
+# Dependencies and build output
+node_modules/
+dist/
+
+# Local data
+config/calendar.csv
+config/mapping.csv
+*.local
+
+# OS / editor noise
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/

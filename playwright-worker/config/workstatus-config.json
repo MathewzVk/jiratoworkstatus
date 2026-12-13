@@ -1,0 +1,51 @@
+{
+  "_comment": "Workstatus URLs and selectors — PLACEHOLDERS ONLY. Nothing here is real yet. These must be filled in from the Phase 0 inspection of the user's account (Section 4, check 2 and Section 11.6). Do not invent selectors: preferred order is accessible labels, then accessible roles/names, then verified form identifiers, then verified CSS selectors. Screen-coordinate clicking is never used.",
+
+  "urls": {
+    "login": "REPLACE_ME_PHASE0 — login page URL",
+    "manualTimesheet": "REPLACE_ME_PHASE0 — manual timesheet page URL",
+    "appBase": "REPLACE_ME_PHASE0 — e.g. https://app.workstatus.example"
+  },
+
+  "loginCheck": {
+    "_comment": "How the worker confirms an authenticated session (Section 11.3).",
+    "authenticatedIndicator": "REPLACE_ME_PHASE0 — e.g. getByRole('link', { name: 'Timesheets' }) or a verified selector only visible when logged in",
+    "loginFormIndicator": "REPLACE_ME_PHASE0 — selector visible on the login page, used to detect an expired session"
+  },
+
+  "timesheetForm": {
+    "_comment": "Manual-entry form controls (Phase 0 check 2 determines whether the form takes start/end times or duration only, and whether a reason field is mandatory).",
+    "dateMode": "REPLACE_ME_PHASE0 — 'startEnd' | 'durationOnly' | 'unknown'",
+    "projectInput": "REPLACE_ME_PHASE0 — e.g. getByLabel('Project')",
+    "taskInput": "REPLACE_ME_PHASE0 — e.g. getByLabel('Task')",
+    "dateInput": "REPLACE_ME_PHASE0",
+    "startTimeInput": "REPLACE_ME_PHASE0 — omit if durationOnly",
+    "endTimeInput": "REPLACE_ME_PHASE0 — omit if durationOnly",
+    "durationInput": "REPLACE_ME_PHASE0 — omit if startEnd",
+    "reasonInput": "REPLACE_ME_PHASE0 — mandatory reason field, if present",
+    "descriptionInput": "REPLACE_ME_PHASE0",
+    "saveButton": "REPLACE_ME_PHASE0 — e.g. getByRole('button', { name: 'Save' })",
+    "saveConfirmation": "REPLACE_ME_PHASE0 — toast/row indicator that a save succeeded"
+  },
+
+  "existingEntries": {
+    "_comment": "How the pre-flight read lists entries already present for a date (Section 11.5).",
+    "entriesTable": "REPLACE_ME_PHASE0 — verified selector for the day's entries list",
+    "entryRow": "REPLACE_ME_PHASE0",
+    "rowFields": {
+      "project": "REPLACE_ME_PHASE0",
+      "task": "REPLACE_ME_PHASE0",
+      "timeOrDuration": "REPLACE_ME_PHASE0"
+    },
+    "dayTotal": "REPLACE_ME_PHASE0 — where the day total is displayed, if anywhere"
+  },
+
+  "behaviourNotes": {
+    "_comment": "Phase 0 findings to record here (Section 4 checks 2-4): mandatory fields, overlap rules for manual vs tracked time, back-dating limits, whether entries need manager approval, session lifetime, MFA at login.",
+    "entriesNeedApproval": "REPLACE_ME_PHASE0 — true|false|unknown",
+    "overlapWithTrackedTimeAllowed": "REPLACE_ME_PHASE0 — true|false|unknown",
+    "backdatingLimitDays": "REPLACE_ME_PHASE0 — number|'none'|'unknown'",
+    "sessionLifetime": "REPLACE_ME_PHASE0 — observed behaviour",
+    "mfaAtLogin": "REPLACE_ME_PHASE0 — true|false|unknown"
+  }
+}
