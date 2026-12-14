@@ -23,8 +23,12 @@ config/calendar.csv
 config/mapping.csv
 *.local
 
+# Temporary design-document extraction
+.tmp_docx/
+
 # OS / editor noise
 Thumbs.db
 .DS_Store
 .idea/
 .vscode/
+*.stackdump

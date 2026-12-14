@@ -200,6 +200,22 @@ function createClient(options) {
     return searchJql(buildWorklogJql(dateFrom, dateTo), ['summary', 'project', 'issuetype', 'status']);
   }
 
+  /** Classic startAt pagination on GET /rest/api/3/issue/{key}/changelog. */
+  async function getIssueChangelog(issueKey) {
+    const values = [];
+    const maxResults = 100;
+    let startAt = 0;
+    for (;;) {
+      const params = new URLSearchParams({ startAt: String(startAt), maxResults: String(maxResults) });
+      const page = await request(`/rest/api/3/issue/${encodeURIComponent(issueKey)}/changelog?${params}`);
+      const batch = page.values || [];
+      values.push(...batch);
+      const total = typeof page.total === 'number' ? page.total : values.length;
+      if (batch.length === 0 || startAt + batch.length >= total) return values;
+      startAt += batch.length;
+    }
+  }
+
   /** Classic startAt pagination on GET /rest/api/3/issue/{key}/comment. */
   async function getIssueComments(issueKey) {
     const comments = [];
@@ -339,6 +355,7 @@ function createClient(options) {
     searchIssuesWithWorklogs,
     getIssueWorklogs,
     getIssueComments,
+    getIssueChangelog,
     getChangedWorklogIds,
     getWorklogsByIds,
     getMyWorklogsForDate,
