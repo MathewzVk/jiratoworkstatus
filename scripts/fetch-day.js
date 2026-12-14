@@ -13,6 +13,7 @@
 const { loadEnv, requireEnv } = require('./lib/env');
 const { createClient } = require('./lib/jira-client');
 const { runSql, runSqlScript, sqlLiteral } = require('./lib/pg');
+const { ensureNeedsInputDraft } = require('./lib/drafts');
 
 loadEnv();
 
@@ -86,6 +87,22 @@ async function main() {
     console.log('  ------------+---------+---------+----------+---------------------------------');
     const totalMinutes = Math.round(daySeconds / 60);
     console.log(`  TOTAL: ${fmtDuration(daySeconds)} (${totalMinutes} minutes, ${rows.length} worklog(s), ${rowsByIssue.size} issue(s))`);
+  }
+
+  if (record && !rows.length) {
+    // Section 9.3 "No Jira activity": create an incomplete NEEDS_INPUT draft
+    // and ask the user for input. Idempotent — existing rows are never touched.
+    const expectedRow = runSql("SELECT value FROM app_setting WHERE user_id = 1 AND key = 'daily_minutes'");
+    const expectedMinutes = expectedRow.ok && expectedRow.stdout ? Number(expectedRow.stdout) : 480;
+    const outcome = ensureNeedsInputDraft({ userId: 1, workDate: dateArg, expectedMinutes });
+    if (!outcome.ok) {
+      console.error(`\nNEEDS_INPUT draft creation failed: ${outcome.error}`);
+      process.exit(1);
+    }
+    console.log(outcome.created
+      ? `\nno worklogs found → NEEDS_INPUT draft created for ${dateArg} (Section 9.3)`
+      : `\na timesheet row already exists for ${dateArg} — nothing created or changed`);
+    return;
   }
 
   if (record && rows.length) {

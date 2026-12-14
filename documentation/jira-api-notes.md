@@ -20,6 +20,13 @@ Empirically verified live against `https://sixdee.atlassian.net` (2026-12-14):
   accountId returns their issues.
 - `worklogDate = "YYYY-MM-DD"` and ranged `>=`/`<=` forms accepted.
 
+Additional JQL fact verified during Phase 2: native Jira Cloud JQL **cannot
+search issues by comment author** — `commentedBy`/`commentedOn` are
+ScriptRunner app extensions, not native JQL. `scripts/list-touched-projects.js`
+therefore uses native `(assignee|reporter|watcher = currentUser())` candidates
+(commenting auto-adds a watcher in default Jira) and confirms actual comments
+by scanning comment authors client-side.
+
 ## ⚠ Material finding — open item #13
 
 As of 2026-12-14: **zero worklogs authored by the user's accountId are

@@ -6,6 +6,13 @@ the workflow.
 
 ## Project mapping (Section 7.1)
 
+Not sure which project keys you work across? Two discovery scripts:
+
+```bash
+node scripts/list-touched-projects.js   # keys across issues you touched (30 days)
+node scripts/list-projects.js           # keys you logged worklog time on (30 days)
+```
+
 One row per Jira project in `jira_workstatus_mapping`. Example using the
 illustrative values from the design document — replace with your real
 projects and the exact Workstatus project/task names **as they appear in the
