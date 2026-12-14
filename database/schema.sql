@@ -112,6 +112,10 @@ CREATE TABLE timesheet_entry (
                            ('WORKLOG','SUGGESTED','STANDUP','MANUAL')),
   status                   VARCHAR(30) NOT NULL DEFAULT 'PENDING',
   idempotency_key          VARCHAR(200) NOT NULL UNIQUE,
+  -- [A4] user-directed addition (Phase 2): the approval preview must
+  -- visibly mark user-edited entries. entry_source is preserved; the edit
+  -- before/after is recorded in audit_log.
+  is_edited                BOOLEAN NOT NULL DEFAULT FALSE,
   -- [A1] enforce the Section 13 entry status model
   CONSTRAINT timesheet_entry_status_check CHECK (status IN
     ('PENDING','ENTERED','VERIFIED','FAILED','SKIPPED_DUPLICATE'))

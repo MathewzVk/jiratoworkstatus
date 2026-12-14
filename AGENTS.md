@@ -11,7 +11,7 @@ ask the user — do not guess.
 - `node scripts/seed.js` — seed defaults (idempotent)
 - `node scripts/import-calendar.js` — CSV → working_calendar upsert
 - `node scripts/test-jira.js [date]` — Jira connectivity (needs real `.env` values)
-- Unit tests (from Phase 3): `node --test tests/`
+- Unit tests: `node --test tests/*.test.js` (Windows: `node --test tests/` misresolves the directory — use the glob)
 
 ## Conventions
 

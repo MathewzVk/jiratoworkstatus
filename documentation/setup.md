@@ -88,9 +88,11 @@ docker compose exec postgres psql -U jwa -d timesheet \
 2. Create credentials (never stored in workflow JSON, Section 15):
    - **Postgres**: host `postgres`, port `5432`, database `timesheet`,
      user/password from `.env` — name it `Timesheet Postgres`.
-   - **Jira**: the workflow uses HTTP Request nodes with a header-auth
-     credential holding the base64 of `email:api_token`, or n8n's built-in
-     Jira credentials — decided in Phase 2.
+   - **Jira**: an n8n header-auth credential holding the base64 of
+     `email:api_token`. Per project rule, the Jira token lives only in n8n's
+     encrypted credential store — never in `.env` references inside the
+     workflow, never in workflow JSON. (`.env` holds it only for the
+     host-side verification scripts, which do not run inside n8n.)
    - **SMTP**: for the approval emails.
 3. Import `n8n/workflows/daily-timesheet.json` (produced in Phases 2–4).
 
